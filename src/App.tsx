@@ -1,25 +1,34 @@
 import React from 'react';
-import logo from './logo.svg';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Navbar } from './components/Navbar';
+import { ClientsPage } from './pages/ClientsPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { SchedulePage } from './pages/SchedulePage';
+import { FinancePage } from './pages/FinancePage';
+import { PipelinePage } from './pages/PipelinePage';
+import { FornecedoresPage } from './pages/FornecedoresPage';
+import { ProjetosPage } from './pages/ProjetosPage';
+import { MarketingPage } from './pages/MarketingPage';
+import { DegustacoesPage } from './pages/DegustacoesPage';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/clientes" element={<ClientsPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/agenda" element={<SchedulePage />} />
+        <Route path="/financeiro" element={<FinancePage />} />
+        <Route path="/pipeline" element={<PipelinePage />} />
+        <Route path="/fornecedores" element={<FornecedoresPage />} />
+        <Route path="/projetos" element={<ProjetosPage />} />
+        <Route path="/marketing" element={<MarketingPage />} />
+        <Route path="/degustacoes" element={<DegustacoesPage />} />
+        <Route path="/" element={<Navigate to="/dashboard" />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
